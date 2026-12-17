@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KefirCheck</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script src="i18n.js" defer></script>
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header class="top">
+        <img
+          class="brand-icon"
+          src="icons/kefir-48.png"
+          width="36"
+          height="36"
+          alt=""
+        />
+        <h1>KefirCheck</h1>
+        <button
+          id="settings"
+          class="icon-button"
+          type="button"
+          aria-controls="preferences"
+          aria-expanded="false"
+          aria-label="Настройки"
+          title="Настройки"
+        >
+          ⚙︎
+        </button>
+      </header>
+      <section id="preferences" class="preferences" hidden>
+        <div class="preferences-head">
+          <h2 data-text="settings">Настройки</h2>
+          <button
+            id="close-settings"
+            class="icon-button close"
+            type="button"
+            data-label="close"
+            aria-label="Закрыть настройки"
+          >
+            ×
+          </button>
+        </div>
+        <label for="language" data-text="language">Язык интерфейса</label>
+        <select id="language">
+          <option value="ru" lang="ru">Русский</option>
+          <option value="en" lang="en">English</option>
+        </select>
+      </section>
+      <div id="state" class="state" data-tone="neutral">
+        <span class="indicator" aria-hidden="true"></span>
+        <p id="status" role="status">Проверяю вкладку…</p>
+      </div>
+      <section
+        id="progress"
+        class="progress"
+        hidden
+        aria-labelledby="progress-heading"
+      >
+        <div class="progress-heading">
+          <h2 id="progress-heading" data-text="progressHeading">Прогресс</h2>
+          <span id="progress-count"></span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <span id="progress-filled"></span>
+          <span id="progress-skipped"></span>
+        </div>
+        <div class="progress-legend">
+          <span id="filled-count" class="legend-filled"></span>
+          <span id="skipped-count" class="legend-skipped"></span>
+        </div>
+      </section>
+      <div class="actions">
+        <button
+          id="start"
+          class="primary"
+          data-text="start"
+          type="button"
+          disabled
+        >
+          Заполнить и листать
+        </button>
+        <button
+          id="fill"
+          class="secondary"
+          data-text="fill"
+          type="button"
+          disabled
+        >
+          Заполнить страницу
+        </button>
+        <button id="stop" class="danger" data-text="stop" type="button" hidden>
+          Остановить
+        </button>
+      </div>
+      <section id="skipped" class="skipped" hidden>
+        <h2 data-text="skippedHeading">На проверку</h2>
+        <div id="skipped-list" class="skipped-list"></div>
+        <p id="jump-message" role="status"></p>
+      </section>
+    </main>
+  </body>
+</html>

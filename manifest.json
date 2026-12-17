@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Кефирчик",
+  "version": "0.3.5",
+  "description": "Подстановка доступных рекомендаций SyncShare и переход между вопросами Moodle.",
+  "action": {
+    "default_title": "Кефирчик",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/kefir-16.png", "32": "icons/kefir-32.png" }
+  },
+  "icons": {
+    "16": "icons/kefir-16.png",
+    "32": "icons/kefir-32.png",
+    "48": "icons/kefir-48.png",
+    "128": "icons/kefir-128.png"
+  },
+  "permissions": ["storage", "notifications"],
+  "background": {
+    "scripts": ["i18n.js", "notifications.js"]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "quiz-companion@local.invalid",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://online.mospolytech.ru/mod/quiz/attempt.php*"],
+      "js": ["quiz.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
