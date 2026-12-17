@@ -8,10 +8,10 @@
 
 ### Установка
 
-Скачайте архив для своего браузера в [Releases](https://github.com/kirill-alex/kefirchik/releases) и распакуйте его.
+Скачайте ZIP для своего браузера в [Releases](https://github.com/kirill-alex/kefirchik/releases).
 
-- **Firefox.** Откройте `about:debugging#/runtime/this-firefox`, нажмите «Загрузить временное дополнение» и выберите `manifest.json`. Повторите загрузку после перезапуска Firefox.
-- **Chrome.** Откройте `chrome://extensions/`, включите режим разработчика и выберите распакованную папку через «Загрузить распакованное расширение».
+- **Firefox.** Откройте `about:debugging#/runtime/this-firefox`, нажмите «Загрузить временное дополнение» и выберите скачанный ZIP. Повторите загрузку после перезапуска Firefox.
+- **Chrome.** Распакуйте ZIP, откройте `chrome://extensions/`, включите режим разработчика и выберите распакованную папку через «Загрузить распакованное расширение».
 
 ### Использование
 
@@ -25,10 +25,10 @@ Kefirchik is a Firefox and Chrome extension for working with SyncShare suggestio
 
 ### Installation
 
-Download your browser's ZIP from [Releases](https://github.com/kirill-alex/kefirchik/releases) and extract it.
+Download your browser's ZIP from [Releases](https://github.com/kirill-alex/kefirchik/releases).
 
-- **Firefox.** Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select `manifest.json`. Reload the add-on after restarting Firefox.
-- **Chrome.** Open `chrome://extensions/`, enable **Developer mode**, and select the extracted directory via **Load unpacked**.
+- **Firefox.** Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select the downloaded ZIP. Load it again after restarting Firefox.
+- **Chrome.** Extract the ZIP, open `chrome://extensions/`, enable **Developer mode**, and select the extracted folder via **Load unpacked**.
 
 ### Usage
 
