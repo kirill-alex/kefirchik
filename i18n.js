@@ -2,7 +2,7 @@ globalThis.kefirText = (() => {
   const messages = {
     ru: {
       checking: "Проверяю вкладку…",
-      unavailable: "Откройте страницу попытки в СДО Московского Политеха.",
+      unavailable: "Откройте тест, в котором работает SyncShare.",
       ready: "Откройте рекомендации SyncShare или запустите автозаполнение.",
       searching: "Проверяю рекомендации SyncShare…",
       navigating: "Перехожу на следующую страницу…",
@@ -41,7 +41,7 @@ globalThis.kefirText = (() => {
     },
     en: {
       checking: "Checking this tab…",
-      unavailable: "Open a quiz attempt in the Moscow Polytech LMS.",
+      unavailable: "Open a quiz that uses SyncShare.",
       ready: "Open the SyncShare suggestions or start autofill.",
       searching: "Checking SyncShare suggestions…",
       navigating: "Opening the next page…",

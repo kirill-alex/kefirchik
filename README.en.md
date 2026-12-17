@@ -2,7 +2,7 @@
 
 [Русский](README.md)
 
-Kefirchik is a Firefox and Chrome extension that fills in confirmed suggestions from an installed copy of SyncShare on Moscow Polytechnic University LMS quiz pages.
+Kefirchik is a Firefox and Chrome extension for working with SyncShare suggestions.
 
 ## Installation
 
@@ -16,3 +16,7 @@ Download your browser's ZIP from [Releases](https://github.com/kirill-alex/kefir
 Install and configure SyncShare, open a quiz attempt, and choose **Fill this page** or **Fill and advance**. The popup shows progress and the list of skipped questions. Clicking a question number opens it when quiz navigation permits. Final submission requires user confirmation.
 
 Change the interface and notification language in the extension settings.
+
+## Releasing a version
+
+Push a tag such as `v0.3.6` for the desired commit. GitHub Actions creates the release and attaches ZIPs for Firefox and Chrome. The extension version in both ZIPs comes from the tag.

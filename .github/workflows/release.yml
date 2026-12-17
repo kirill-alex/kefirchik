@@ -1,0 +1,47 @@
+name: Build and publish release
+
+on:
+  push:
+    tags:
+      - "v*"
+  release:
+    types: [published]
+
+concurrency:
+  group: release-${{ github.event.release.tag_name || github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: startsWith(github.event.release.tag_name || github.ref_name, 'v')
+    runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ github.event.release.tag_name || github.ref_name }}
+
+    steps:
+      - uses: actions/checkout@v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Build Firefox and Chrome ZIPs
+        run: python3 scripts/build-release.py "$RELEASE_TAG"
+
+      - name: Attach ZIPs to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          assets=(dist/*.zip)
+          if uploaded="$(gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name')"; then
+            for asset in "${assets[@]}"; do
+              if ! grep -Fxq -- "${asset##*/}" <<< "$uploaded"; then
+                gh release upload "$RELEASE_TAG" "$asset"
+              fi
+            done
+          else
+            gh release create "$RELEASE_TAG" "${assets[@]}" --verify-tag \
+              --title "Кефирчик $RELEASE_TAG" --generate-notes
+          fi
