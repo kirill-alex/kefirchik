@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Кефирчик",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "Расширение для работы с рекомендациями SyncShare.",
   "action": {
     "default_title": "Кефирчик",
@@ -29,7 +29,10 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://online.mospolytech.ru/mod/quiz/attempt.php*"],
+      "matches": [
+        "https://online.mospolytech.ru/mod/quiz/attempt.php*",
+        "https://online-edu.mirea.ru/mod/quiz/attempt.php*"
+      ],
       "js": ["quiz.js"],
       "run_at": "document_idle"
     }

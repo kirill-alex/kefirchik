@@ -46,6 +46,22 @@
     ".formulation :is(input[type=radio], input[type=checkbox], input[type=text], input[type=number], textarea, select)";
   let activeRun;
   let status = { key: "ready" };
+  const pageButton =
+    location.hostname === "online-edu.mirea.ru"
+      ? document.createElement("button")
+      : null;
+  const english = document.documentElement.lang.toLowerCase().startsWith("en");
+
+  function updatePageButton() {
+    if (!pageButton) return;
+    pageButton.textContent = activeRun
+      ? english
+        ? "Stop Kefirchik"
+        : "Остановить Кефирчик"
+      : english
+        ? "Kefirchik: Fill and advance"
+        : "Кефирчик: заполнить и листать";
+  }
 
   function shadow(element) {
     return (
@@ -357,6 +373,7 @@
   function finish(key, details) {
     if (!activeRun) return;
     activeRun = undefined;
+    updatePageButton();
     sessionStorage.removeItem(resumeKey);
     status = { key, details };
     if (key === "missing" || key === "unresolved") return;
@@ -370,6 +387,7 @@
     if (advance) sessionStorage.setItem(resumeKey, "advance");
     const run = { advance, applied: new WeakMap() };
     activeRun = run;
+    updatePageButton();
     status = { key: "searching" };
     applyPage(run).catch(() => {
       if (activeRun !== run) return;
@@ -398,6 +416,17 @@
       ),
     });
   });
+
+  if (pageButton) {
+    pageButton.type = "button";
+    pageButton.className = "btn btn-secondary mb-3";
+    pageButton.addEventListener("click", () => {
+      if (activeRun) finish("stopped");
+      else start(true);
+    });
+    updatePageButton();
+    form.prepend(pageButton);
+  }
 
   const requested = skipped.get(sessionStorage.getItem(jumpKey));
   if (requested && scrollToQuestion(requested))
